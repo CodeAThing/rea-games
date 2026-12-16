@@ -151,7 +151,7 @@ test("a missing build command names the command and for cargo and dotnet says wh
     const bevy = results.find((r) => r.port === "bevy");
     assert.equal(bevy.error, "build of a/bevy failed: cargo not found (install Rust from https://rustup.rs)");
     const unity = results.find((r) => r.port === "unity");
-    assert.equal(unity.error, "build of a/unity failed: dotnet not found (install the .NET 10 SDK from https://dot.net)");
+    assert.equal(unity.error, "build of a/unity failed: dotnet not found (install the .NET 11 SDK from https://dot.net)");
     const other = results.find((r) => r.port === "other");
     assert.equal(other.error, "build of a/other failed: rea-games-no-such-builder not found");
   } finally {
