@@ -57,7 +57,7 @@
       ],
       "cmd": [
         "dotnet",
-        "ports/unity/runner/bin/Release/net10.0/game2048-runner.dll"
+        "ports/unity/runner/bin/Release/net11.0/game2048-runner.dll"
       ]
     }
   }

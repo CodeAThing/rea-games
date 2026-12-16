@@ -48,7 +48,7 @@ run the bundled page's script in Node with a stand-in DOM, not in a browser.
 
 ## 2048 Unity port
 
-The rules are one plain C# file (`ports/unity/Assets/Scripts/Game2048.cs`, no `UnityEngine` types, C# 9 so Unity 6 compiles it). `verify` checks it through `ports/unity/runner`, a .NET 10 console project that compiles that same file, so the Unity editor is not needed. Checked on Windows with .NET SDK 10.0.404: 19 of 19 cases identical. Breaking it showed `verify` fails: spawn odds 0.9 to 0.8: 3 of 19 pass; win threshold 2048 to 4096: 16 of 19; `terminated` ignoring keep-playing: 18 of 19; a merged tile allowed to merge again: 4 of 19; free cells listed row by row: 0 of 19.
+The rules are one plain C# file (`ports/unity/Assets/Scripts/Game2048.cs`, no `UnityEngine` types, C# 9 so Unity 6 compiles it). `verify` checks it through `ports/unity/runner`, a .NET 11 console project that compiles that same file, so the Unity editor is not needed. Checked on Windows with .NET SDK 10.0.404: 19 of 19 cases identical. Breaking it showed `verify` fails: spawn odds 0.9 to 0.8: 3 of 19 pass; win threshold 2048 to 4096: 16 of 19; `terminated` ignoring keep-playing: 18 of 19; a merged tile allowed to merge again: 4 of 19; free cells listed row by row: 0 of 19.
 
 The scene (`Assets/Scenes/Main.unity`, Unity 6000.3.13f1, IMGUI only, Active Input Handling left at Input Manager (Old), which IMGUI needs) was built as a Windows player and played with the arrow keys, WASD and R: tiles slide and merge, the score counts and best survives a restart. The win and game-over overlays and the K key were not reached on screen. Not tried: macOS, Linux, other Unity versions, WebGL or mobile builds.
 

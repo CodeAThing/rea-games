@@ -1,5 +1,5 @@
 // Runner protocol: a case on stdin, one line {"trace": [...], "tapeUsed": n} on stdout.
-// dotnet ports/unity/runner/bin/Release/net10.0/game2048-runner.dll < case.json
+// dotnet ports/unity/runner/bin/Release/net11.0/game2048-runner.dll < case.json
 using System;
 using System.IO;
 using System.Text;
