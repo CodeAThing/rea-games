@@ -252,6 +252,7 @@ left fewer cases in `cases/` with the old ones hidden in the stage, which `verif
 marker under a temporary name and rename it, keep the last rename inside the rollback, and make `caseFiles` and `packCases`
 refuse a folder that holds a `.record-*/.commit`.
 If `restore` itself fails, keep `.commit` in the `.record-*` stage so a later run can still finish recovery and readers refuse the partial folder instead of treating it as complete.
+That holds for both callers of `restore`: a failed undo in `sweepStages` must say which earlier stage it was undoing and keep the stage, not surface a bare rename error.
 
 **`pointerdown` is also the start of a drag.** The bricks page tapped Space on every press of the court, so dragging the paddle
 during "ready... set..." launched the ball. Launch on `pointerup` when the pointer did not move since `pointerdown`, and let
@@ -273,3 +274,4 @@ reads clicks in `_unhandled_input`, and send the smoke test's events with `root.
 **Name the failed pass.** An invalid frame rate stops `ffmpeg` while making the palette. An unsupported output format fails later, while writing the GIF. Keep the tool's diagnostic on stderr and report the pass and exit code once so the useful error stays visible.
 
 **A case name that matches nothing recorded nothing and exited 0.** The Snake and Rocks recorders kept the cases whose name was in the list, so a typo like `win-tinny` for `win-tiny` left no case: the summary said `"cases":0` and the run looked like it worked. Pick the cases with `pickCases` from `lib/stage.mjs`: an unknown name throws `no case "..." (cases: ...)` before anything is recorded, and the script prints that one line and exits 1.
+Omit `only` to record all cases; an explicit empty list is also an error, not a successful run with zero recordings.
