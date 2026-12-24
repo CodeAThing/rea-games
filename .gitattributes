@@ -1,3 +1,5 @@
 # Check text files out with LF line endings on every OS. Git for Windows turns on
 # core.autocrlf by default, and tests match and compare committed files with "\n".
 * text=auto eol=lf
+# cmd.exe can misread batch files with LF line endings.
+*.bat text eol=crlf
